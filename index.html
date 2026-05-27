@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapitas con Esperanza - Técnica 78</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'bounce-slower': 'bounce 4s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        body { font-family: 'Inter', sans-serif; }
+        .masonry { column-count: 1; column-gap: 1.5rem; }
+        @media (min-width: 640px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+        
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, opacity 0.3s ease-out; opacity: 0; }
+        .faq-content.open { max-height: 500px; opacity: 1; }
+        
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="navigate('home')">
+                    <i class="ph-fill ph-handshake text-3xl text-emerald-500 mr-2"></i>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg leading-tight tracking-tight text-blue-900 dark:text-blue-100 whitespace-nowrap">
+                            Tapitas con Esperanza
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8" id="desktop-menu">
+                    <div id="home-links" class="flex space-x-8">
+                        <a href="#proposito" class="text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 font-medium transition-colors">Propósito</a>
+                        <a href="#impacto" class="text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 font-medium transition-colors">Impacto</a>
+                        <a href="#entrega" class="text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 font-medium transition-colors">Entrega</a>
+                        <a href="#galeria" class="text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 font-medium transition-colors">Galería</a>
+                        <a href="#unete" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 hover:-translate-y-0.5">
+                            Unirme
+                        </a>
+                    </div>
+                    <button id="admin-back-btn" onclick="navigate('home')" class="hidden text-slate-600 dark:text-slate-300 hover:text-emerald-500 font-medium transition-colors flex items-center">
+                        <i class="ph ph-arrow-left mr-2"></i> Volver al sitio
+                    </button>
+                    
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle Dark Mode">
+                        <i class="ph ph-moon text-xl" id="dark-icon"></i>
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center space-x-4">
+                    <button onclick="toggleDarkMode()" class="p-2 text-slate-600 dark:text-slate-300">
+                        <i class="ph ph-moon text-xl" id="mobile-dark-icon"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 text-slate-600 dark:text-slate-300">
+                        <i class="ph ph-list text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2" id="mobile-home-links">
+                <a href="#proposito" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Propósito</a>
+                <a href="#impacto" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Impacto</a>
+                <a href="#entrega" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Ubicación</a>
+                <a href="#galeria" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Galería</a>
+                <a href="#unete" onclick="toggleMobileMenu()" class="block mt-4 text-center bg-emerald-500 text-white px-4 py-3 rounded-xl font-bold shadow-md">Unirme a la campaña</a>
+            </div>
+            <div class="px-4 pt-2 pb-6 hidden" id="mobile-admin-links">
+                <button onclick="navigate('home'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+                    Volver al inicio
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="view-home" class="pt-20 block">
+        
+        <section class="relative overflow-hidden bg-gradient-to-b from-blue-50 to-white dark:from-slate-900 dark:to-slate-900 pt-16 pb-24 lg:pt-32 lg:pb-32">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full overflow-hidden -z-10 opacity-40 dark:opacity-20 pointer-events-none">
+               <div class="absolute top-20 left-10 w-64 h-64 bg-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+               <div class="absolute top-40 right-10 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob" style="animation-delay: 2s;"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left">
+                        <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-medium text-sm mb-6 border border-blue-200 dark:border-blue-800/50">
+                            <i class="ph-fill ph-heart mr-2 text-blue-600 dark:text-blue-400"></i> Campaña Solidaria 2026
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+                            Pequeñas acciones,<br/>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-600">grandes esperanzas.</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0">
+                            Únete a la Escuela Secundaria Técnica N° 78 para recolectar tapitas de plástico. Cada tapita donada se convierte en tratamientos y esperanza de vida para pacientes con cáncer.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                            <a href="#unete" class="w-full sm:w-auto px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg shadow-xl shadow-emerald-500/20 transition-all hover:-translate-y-1 flex items-center justify-center">
+                                Únete a la campaña
+                                <i class="ph ph-arrow-right ml-2 text-xl"></i>
+                            </a>
+                            <a href="#entrega" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition-all flex items-center justify-center">
+                                Ver centro de entrega
+                            </a>
+                        </div>
+                        
+                        <p class="mt-6 text-sm text-slate-500 dark:text-slate-400 flex items-center justify-center lg:justify-start">
+                            <i class="ph ph-calendar mr-2"></i> Fecha límite: Miércoles, 27 de mayo
+                        </p>
+                    </div>
+
+                    <div class="relative mx-auto w-full max-w-lg lg:max-w-none">
+                        <div class="relative rounded-3xl shadow-2xl border border-white/20 dark:border-slate-700/50 transform rotate-2 hover:rotate-0 transition-transform duration-500 bg-white p-2">
+                            
+                            <div class="overflow-hidden rounded-2xl">
+                                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&q=80&w=1000" alt="Manos compartiendo tapitas de plástico" class="w-full h-[400px] object-cover"/>
+                            </div>
+                            
+                            <div class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-4 animate-bounce-slow">
+                                <div class="bg-blue-100 dark:bg-blue-900/50 p-3 rounded-full">
+                                    <i class="ph-fill ph-users text-2xl text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">Participantes</p>
+                                    <p class="text-xl font-black text-slate-900 dark:text-white">+<span class="val-estudiantes">450</span></p>
+                                </div>
+                            </div>
+
+                            <div class="absolute top-10 -right-6 bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-4 animate-bounce-slower">
+                                <div class="bg-emerald-100 dark:bg-emerald-900/50 p-3 rounded-full">
+                                    <i class="ph-fill ph-heart text-2xl text-emerald-600 dark:text-emerald-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">Esperanza</p>
+                                    <p class="text-lg font-black text-slate-900 dark:text-white">Infinita</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proposito" class="py-20 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">¿Por qué juntamos tapitas?</h2>
+                    <div class="w-20 h-1.5 bg-emerald-500 mx-auto rounded-full mb-6"></div>
+                    <p class="text-lg text-slate-600 dark:text-slate-300">
+                        Esta campaña va más allá del reciclaje. Es un acto de empatía, solidaridad y amor por la vida. Al participar, generamos un triple impacto positivo en nuestra sociedad.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-3xl p-8 border border-slate-100 dark:border-slate-700/50 hover:shadow-xl transition-shadow duration-300 group">
+                        <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-fill ph-heart text-3xl text-blue-600 dark:text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Apoyo Vital</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            El plástico donado se transforma en recursos económicos para financiar tratamientos, medicamentos y atención integral para niños y adultos con diagnóstico de cáncer.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-3xl p-8 border border-slate-100 dark:border-slate-700/50 hover:shadow-xl transition-shadow duration-300 group">
+                        <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-fill ph-recycle text-3xl text-emerald-600 dark:text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Impacto Ambiental</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Evitamos que miles de plásticos de un solo uso terminen en vertederos u océanos. Fomentamos la cultura del reciclaje y el cuidado de nuestro planeta.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-3xl p-8 border border-slate-100 dark:border-slate-700/50 hover:shadow-xl transition-shadow duration-300 group">
+                        <div class="w-16 h-16 bg-amber-100 dark:bg-amber-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-fill ph-users text-3xl text-amber-600 dark:text-amber-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Unidad Escolar</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Como comunidad de la Técnica N° 78, demostramos que juntos somos más fuertes. Fomentamos valores de empatía y participación ciudadana en los jóvenes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impacto" class="py-20 bg-emerald-600 dark:bg-emerald-900 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" id="counter-section">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-x divide-emerald-500/30">
+                    <div class="p-4">
+                        <p class="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight val-tapitas-anim">0</p>
+                        <p class="text-emerald-100 font-medium text-sm md:text-base uppercase tracking-wider">Tapitas Recolectadas</p>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight"><span class="val-estudiantes-anim">0</span>+</p>
+                        <p class="text-emerald-100 font-medium text-sm md:text-base uppercase tracking-wider">Alumnos Activos</p>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight val-donaciones-anim">0</p>
+                        <p class="text-emerald-100 font-medium text-sm md:text-base uppercase tracking-wider">Entregas Realizadas</p>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight val-impacto-anim">0</p>
+                        <p class="text-emerald-100 font-medium text-sm md:text-base uppercase tracking-wider">Familias Apoyadas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="entrega" class="py-20 bg-slate-50 dark:bg-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="rounded-3xl overflow-hidden shadow-xl h-[400px] border border-slate-200 dark:border-slate-700 relative bg-slate-200 dark:bg-slate-800">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15053.868779698501!2d-98.9669!3d19.4326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI1JzU3LjQiTiA5OMKwNTgnMDAuOCJX!5e0!3m2!1ses-419!2smx!4v1610000000000!5m2!1ses-419!2smx" 
+                            width="100%" height="100%" style="border: 0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Ubicación de entrega" class="absolute inset-0">
+                        </iframe>
+                    </div>
+
+                    <div>
+                        <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-medium text-sm mb-4">
+                            <i class="ph-fill ph-map-pin mr-2"></i> Centro de Recolección
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">
+                            ¿Dónde y cuándo entregar?
+                        </h2>
+                        <p class="text-lg text-slate-600 dark:text-slate-300 mb-8">
+                            Trae tus tapitas limpias y en bolsas o contenedores directamente a las instalaciones de nuestra escuela. Habrá contenedores especiales identificados con el logo de la campaña.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-white dark:bg-slate-700 p-3 rounded-xl shadow-sm mr-4 border border-slate-100 dark:border-slate-600">
+                                    <i class="ph-fill ph-map-pin text-2xl text-emerald-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-lg">Ubicación</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Esc. Sec. Técnica N° 78 "Dr. Guillermo Massieu Helguera"<br/>Chimalhuacán, Estado de México.</p>
+                                    <a href="https://maps.app.goo.gl/C7Y8BBgukVErJ5fTA" target="_blank" rel="noopener noreferrer" class="text-emerald-500 hover:text-emerald-600 text-sm font-semibold mt-1 inline-flex items-center">
+                                        Abrir en Google Maps <i class="ph ph-arrow-right ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="bg-white dark:bg-slate-700 p-3 rounded-xl shadow-sm mr-4 border border-slate-100 dark:border-slate-600">
+                                    <i class="ph-fill ph-calendar text-2xl text-blue-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-lg">Horarios y Fechas</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Lunes a Viernes: 7:00 AM - 2:00 PM</p>
+                                    <p class="text-rose-500 dark:text-rose-400 font-medium text-sm mt-1">Fecha límite: Miércoles, 27 de mayo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="py-20 bg-white dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Nuestra Comunidad en Acción</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                        Momentos capturados de la solidaridad de nuestros estudiantes y comunidad. ¡Tú también puedes ser parte de esta galería!
+                    </p>
+                </div>
+
+                <div class="masonry" id="gallery-container">
+                    </div>
+            </div>
+        </section>
+
+        <section id="unete" class="py-20 bg-blue-600 dark:bg-blue-900 relative overflow-hidden">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <svg class="absolute left-0 bottom-0 transform -translate-x-1/2 translate-y-1/2 text-blue-500 opacity-20 w-[800px] h-[800px]" fill="currentColor" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="50" />
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                    
+                    <div class="md:w-5/12 bg-emerald-500 p-10 lg:p-12 text-white flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-4">Súmate como Voluntario</h3>
+                            <p class="text-emerald-50 mb-8 opacity-90">
+                                ¿Quieres ayudar en la logística, clasificar tapitas o difundir el mensaje en tu salón? Llena el formulario y conviértete en embajador de la campaña.
+                            </p>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-4">
+                                        <i class="ph-fill ph-check-circle text-xl"></i>
+                                    </div>
+                                    <span>Gana horas extracurriculares</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-4">
+                                        <i class="ph-fill ph-users text-xl"></i>
+                                    </div>
+                                    <span>Conoce nuevos amigos</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-4">
+                                        <i class="ph-fill ph-heart text-xl"></i>
+                                    </div>
+                                    <span>Ayuda a salvar vidas</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-12 text-center bg-white/10 p-6 rounded-2xl border border-white/20 backdrop-blur-sm">
+                            <i class="ph ph-qr-code text-5xl mx-auto mb-3 opacity-80 block"></i>
+                            <p class="text-sm font-medium">Comparte la campaña</p>
+                        </div>
+                    </div>
+
+                    <div class="md:w-7/12 p-10 lg:p-12">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Déjanos tus datos</h3>
+                        <form id="volunteer-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Nombre Completo</label>
+                                    <input required name="nombre" type="text" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all outline-none" placeholder="Ej. Juan Pérez">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Correo Electrónico</label>
+                                    <input required name="email" type="email" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all outline-none" placeholder="correo@ejemplo.com">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Grado y Grupo (o Rol)</label>
+                                <input required name="grupo" type="text" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all outline-none" placeholder="Ej. 3ro A, Padre de familia, Maestro...">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Mensaje (Opcional)</label>
+                                <textarea name="mensaje" rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all outline-none" placeholder="¿Cómo te gustaría participar?"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-blue-500/30 flex justify-center items-center">
+                                Enviar Registro <i class="ph-fill ph-envelope ml-2 text-xl"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-20 bg-slate-50 dark:bg-slate-900">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Preguntas Frecuentes</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-300">Resolvemos tus dudas sobre el proceso de recolección.</p>
+                </div>
+
+                <div class="space-y-4" id="faq-container">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="view-admin" class="pt-20 hidden min-h-screen">
+        
+        <div id="admin-login" class="min-h-[80vh] flex items-center justify-center bg-slate-50 dark:bg-slate-900 px-4">
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-2xl max-w-md w-full border border-slate-100 dark:border-slate-700">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ph-fill ph-shield-check text-4xl text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Acceso Administrativo</h2>
+                    <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm">Ingresa la contraseña para gestionar la campaña (Simulador: admin123)</p>
+                </div>
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Contraseña</label>
+                        <input type="password" id="admin-pwd" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="••••••••" />
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-all shadow-md">
+                        Ingresar al Panel
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="admin-dashboard" class="hidden py-10 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-700 mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center mr-4">
+                            <i class="ph-fill ph-gear text-2xl text-emerald-600 dark:text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Panel de Control</h1>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm">Gestión de la campaña "Tapitas con Esperanza"</p>
+                        </div>
+                    </div>
+                    <button onclick="logoutAdmin()" class="flex items-center text-rose-500 hover:text-rose-600 font-medium px-4 py-2 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors">
+                        <i class="ph ph-sign-out mr-2"></i> Cerrar Sesión
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="md:col-span-1 space-y-2" id="admin-tabs">
+                        <button onclick="switchTab('resumen')" id="tab-resumen" class="admin-tab-btn w-full flex items-center px-4 py-3 rounded-xl font-medium transition-colors bg-blue-600 text-white shadow-md">
+                            <i class="ph-fill ph-handshake text-xl mr-3"></i> Resumen
+                        </button>
+                        <button onclick="switchTab('contadores')" id="tab-contadores" class="admin-tab-btn w-full flex items-center px-4 py-3 rounded-xl font-medium transition-colors text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800">
+                            <i class="ph-fill ph-pencil-simple text-xl mr-3"></i> Editar Contadores
+                        </button>
+                        <button onclick="switchTab('voluntarios')" id="tab-voluntarios" class="admin-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-medium transition-colors text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800">
+                            <div class="flex items-center">
+                                <i class="ph-fill ph-chat-circle text-xl mr-3"></i> Voluntarios
+                            </div>
+                            <span id="volunteers-badge" class="hidden bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-full">0</span>
+                        </button>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <div id="content-resumen" class="admin-content grid sm:grid-cols-2 gap-6">
+                            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                                <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Tapitas Actuales</h3>
+                                <p class="text-4xl font-black text-slate-900 dark:text-white val-tapitas">0</p>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                                <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Nuevos Registros</h3>
+                                <p class="text-4xl font-black text-slate-900 dark:text-white" id="val-registros">0</p>
+                            </div>
+                            <div class="sm:col-span-2 bg-emerald-500 rounded-2xl p-6 text-white shadow-lg shadow-emerald-500/20 flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">Estado de la plataforma</h3>
+                                    <p class="text-emerald-50 opacity-90 text-sm">Todos los sistemas funcionando correctamente. Base de datos simulada en memoria activa.</p>
+                                </div>
+                                <i class="ph-fill ph-check-circle text-5xl opacity-50"></i>
+                            </div>
+                        </div>
+
+                        <div id="content-contadores" class="admin-content hidden bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-6 border-b border-slate-200 dark:border-slate-700 pb-4">Actualizar Estadísticas</h2>
+                            <form id="edit-counters-form" class="space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Total de Tapitas</label>
+                                        <input type="number" id="edit-tapitas" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Alumnos Participando</label>
+                                        <input type="number" id="edit-estudiantes" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Entregas Realizadas</label>
+                                        <input type="number" id="edit-donaciones" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Familias Apoyadas</label>
+                                        <input type="number" id="edit-impacto" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" />
+                                    </div>
+                                </div>
+                                <div class="pt-4 flex justify-end">
+                                    <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-md flex items-center">
+                                        Guardar Cambios <i class="ph-fill ph-check-circle ml-2 text-xl"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="content-voluntarios" class="admin-content hidden bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+                                <h2 class="text-xl font-bold text-slate-900 dark:text-white">Registros de Voluntarios</h2>
+                                <span id="volunteers-total-badge" class="bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 text-xs font-semibold px-3 py-1 rounded-full">
+                                    0 Total
+                                </span>
+                            </div>
+                            
+                            <div id="volunteers-list" class="divide-y divide-slate-100 dark:divide-slate-700">
+                                <div id="empty-volunteers" class="p-12 text-center text-slate-500 dark:text-slate-400 flex flex-col items-center">
+                                    <i class="ph ph-tray text-6xl mb-4 opacity-20"></i>
+                                    <p>Aún no hay registros de voluntarios o mensajes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center mb-4">
+                    <i class="ph-fill ph-handshake text-2xl text-emerald-500 mr-2"></i>
+                    <span class="font-bold text-xl text-white">Tapitas con Esperanza</span>
+                </div>
+                <p class="text-sm mb-4 max-w-sm">
+                    Una campaña escolar organizada por la Escuela Secundaria Técnica N° 78 "Dr. Guillermo Massieu Helguera". Pequeñas acciones, grandes esperanzas.
+                </p>
+                <div class="flex space-x-4">
+                    <button class="text-slate-400 hover:text-white transition-colors"><i class="ph ph-share-network text-xl"></i></button>
+                    <button class="text-slate-400 hover:text-white transition-colors" onclick="navigate('admin')" title="Acceso Administrativo"><i class="ph ph-gear text-xl"></i></button>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-semibold mb-4">Enlaces Rápidos</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#proposito" onclick="navigate('home')" class="hover:text-emerald-400 transition-colors">Sobre la Campaña</a></li>
+                    <li><a href="#entrega" onclick="navigate('home')" class="hover:text-emerald-400 transition-colors">Centro de Entrega</a></li>
+                    <li><a href="#galeria" onclick="navigate('home')" class="hover:text-emerald-400 transition-colors">Galería de Fotos</a></li>
+                    <li><a href="#faq" onclick="navigate('home')" class="hover:text-emerald-400 transition-colors">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="text-white font-semibold mb-4">Contacto</h3>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex items-center"><i class="ph-fill ph-map-pin mr-2 text-lg"></i> Chimalhuacán, Estado de México</li>
+                    <li class="flex items-center"><i class="ph-fill ph-envelope mr-2 text-lg"></i> contacto@tecnica78.edu.mx</li>
+                    <li class="flex items-center"><i class="ph-fill ph-calendar mr-2 text-lg"></i> Límite: 27 de Mayo, 2026</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-sm text-center">
+            <p>© 2026 Escuela Secundaria Técnica N° 78. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-sm hidden items-center justify-center p-4 transition-opacity" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white hover:text-emerald-400 transition-colors" onclick="closeLightbox()">
+            <i class="ph ph-x text-3xl"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl" onclick="event.stopPropagation()" />
+    </div>
+
+    <div id="toast" class="fixed bottom-4 right-4 p-4 rounded-lg shadow-xl flex items-center z-50 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i id="toast-icon" class="ph-fill ph-check-circle text-xl mr-2"></i>
+        <span id="toast-msg">Mensaje</span>
+    </div>
+
+    <script>
+        // --- DATA & STATE ---
+        const state = {
+            darkMode: false,
+            counters: {
+                tapitas: 15420,
+                estudiantes: 450,
+                donaciones: 12,
+                impacto: 3
+            },
+            submissions: []
+        };
+
+        const FAQS = [
+            { q: "¿Qué tipo de tapitas puedo donar?", a: "Puedes donar cualquier tapa de plástico duro: de refrescos, garrafones de agua, jugos, suavizantes, champú, yogur, etc. Solo te pedimos que vengan limpias y secas." },
+            { q: "¿Hasta cuándo puedo entregar mis tapitas?", a: "La fecha límite para la recolección en nuestra escuela es el Miércoles, 27 de mayo. ¡No lo dejes para el último día!" },
+            { q: "¿Cómo ayudan las tapitas a los pacientes con cáncer?", a: "Las fundaciones venden estas tapitas a empresas recicladoras. El dinero obtenido se utiliza para financiar tratamientos integrales, quimioterapias, medicamentos y apoyo psicológico para pacientes con cáncer." },
+            { q: "¿Quiénes pueden participar en la campaña?", a: "¡Toda la comunidad! Estudiantes, maestros, padres de familia, vecinos y cualquier persona que desee sumar un granito de arena. Las pequeñas acciones crean grandes esperanzas." }
+        ];
+
+        const GALLERY_IMAGES = [
+            "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800", 
+            // Esta es la segunda imagen (¡Ya corregida con un enlace activo de reciclaje!)
+            "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&q=80&w=800", 
+            "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&q=80&w=800", 
+            "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800", 
+            "https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&q=80&w=800", 
+            "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80&w=800"  
+        ];
+
+        // --- UI FUNCTIONS ---
+        function toggleDarkMode() {
+            state.darkMode = !state.darkMode;
+            if (state.darkMode) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('dark-icon').classList.replace('ph-moon', 'ph-sun');
+                document.getElementById('mobile-dark-icon').classList.replace('ph-moon', 'ph-sun');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('dark-icon').classList.replace('ph-sun', 'ph-moon');
+                document.getElementById('mobile-dark-icon').classList.replace('ph-sun', 'ph-moon');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('ph-list', 'ph-x');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('ph-x', 'ph-list');
+            }
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').innerText = msg;
+            
+            toast.className = `fixed bottom-4 right-4 p-4 rounded-lg shadow-xl flex items-center z-50 transform transition-all duration-300 text-white ${type === 'success' ? 'bg-emerald-500' : 'bg-red-500'}`;
+            icon.className = `ph-fill ${type === 'success' ? 'ph-check-circle' : 'ph-x-circle'} text-xl mr-2`;
+            
+            // Animate in
+            setTimeout(() => { toast.classList.remove('translate-y-20', 'opacity-0'); }, 10);
+            
+            // Animate out
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                setTimeout(() => { toast.className = "hidden"; }, 300); // Reset
+            }, 3000);
+        }
+
+        function navigate(view) {
+            window.scrollTo(0, 0);
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('menu-icon').classList.replace('ph-x', 'ph-list');
+
+            if (view === 'home') {
+                document.getElementById('view-home').classList.remove('hidden');
+                document.getElementById('view-admin').classList.add('hidden');
+                document.getElementById('home-links').classList.remove('hidden');
+                document.getElementById('admin-back-btn').classList.add('hidden');
+                
+                document.getElementById('mobile-home-links').classList.remove('hidden');
+                document.getElementById('mobile-admin-links').classList.add('hidden');
+                
+                animateAllCounters();
+            } else if (view === 'admin') {
+                document.getElementById('view-home').classList.add('hidden');
+                document.getElementById('view-admin').classList.remove('hidden');
+                document.getElementById('home-links').classList.add('hidden');
+                document.getElementById('admin-back-btn').classList.remove('hidden', 'flex');
+                
+                document.getElementById('mobile-home-links').classList.add('hidden');
+                document.getElementById('mobile-admin-links').classList.remove('hidden');
+            }
+        }
+
+        // --- ANIMATION ---
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOut = progress * (2 - progress);
+                element.innerHTML = Math.floor(easeOut * end).toLocaleString('es-MX');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function animateAllCounters() {
+            // Hero static updates
+            document.querySelectorAll('.val-estudiantes').forEach(el => el.innerText = state.counters.estudiantes);
+            
+            // Scroll animated counters
+            const elTapitas = document.querySelector('.val-tapitas-anim');
+            const elEstudiantes = document.querySelector('.val-estudiantes-anim');
+            const elDonaciones = document.querySelector('.val-donaciones-anim');
+            const elImpacto = document.querySelector('.val-impacto-anim');
+            
+            if(elTapitas) animateValue(elTapitas, 0, state.counters.tapitas, 2000);
+            if(elEstudiantes) animateValue(elEstudiantes, 0, state.counters.estudiantes, 2000);
+            if(elDonaciones) animateValue(elDonaciones, 0, state.counters.donaciones, 2000);
+            if(elImpacto) animateValue(elImpacto, 0, state.counters.impacto, 2000);
+
+            // Update Admin plain text counters
+            document.querySelectorAll('.val-tapitas').forEach(el => el.innerText = state.counters.tapitas.toLocaleString('es-MX'));
+        }
+
+        // Intersection Observer for the impact section to trigger animation only when scrolled into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateAllCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        // --- RENDER CONTENT ---
+        function renderFAQs() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = FAQS.map((faq, index) => `
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(${index})">
+                        <span class="font-semibold text-slate-900 dark:text-white text-lg pr-4">${faq.q}</span>
+                        <i id="faq-icon-${index}" class="ph ph-caret-down text-xl text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-${index}" class="faq-content px-6">
+                        <p class="text-slate-600 dark:text-slate-300 pb-5">${faq.a}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let openFaq = null;
+        function toggleFAQ(index) {
+            if (openFaq !== null && openFaq !== index) {
+                document.getElementById(`faq-content-${openFaq}`).classList.remove('open');
+                document.getElementById(`faq-icon-${openFaq}`).classList.remove('rotate-180', 'text-emerald-500');
+            }
+            
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.remove('rotate-180', 'text-emerald-500');
+                openFaq = null;
+            } else {
+                content.classList.add('open');
+                icon.classList.add('rotate-180', 'text-emerald-500');
+                openFaq = index;
+            }
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-container');
+            container.innerHTML = GALLERY_IMAGES.map((src, idx) => `
+                <div class="masonry-item relative group rounded-2xl overflow-hidden cursor-pointer bg-slate-100 dark:bg-slate-800" onclick="openLightbox('${src}')">
+                    <img src="${src}" alt="Galería ${idx + 1}" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-medium flex items-center">
+                            <i class="ph-fill ph-heart text-emerald-400 mr-2"></i> Solidaridad Técnica 78
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.getElementById('lightbox').classList.remove('flex');
+        }
+
+        // --- ADMIN FUNCTIONS ---
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pwd = document.getElementById('admin-pwd').value;
+            if (pwd === 'admin123' || pwd === 'admin') {
+                document.getElementById('admin-login').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                document.getElementById('admin-dashboard').classList.add('block');
+                
+                // Set initial values in forms
+                document.getElementById('edit-tapitas').value = state.counters.tapitas;
+                document.getElementById('edit-estudiantes').value = state.counters.estudiantes;
+                document.getElementById('edit-donaciones').value = state.counters.donaciones;
+                document.getElementById('edit-impacto').value = state.counters.impacto;
+                
+                showToast('Acceso autorizado', 'success');
+            } else {
+                showToast('Contraseña incorrecta', 'error');
+            }
+        });
+
+        function logoutAdmin() {
+            document.getElementById('admin-login').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('admin-pwd').value = '';
+        }
+
+        function switchTab(tabId) {
+            // UI classes
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.className = "admin-tab-btn w-full flex items-center px-4 py-3 rounded-xl font-medium transition-colors text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800";
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if(tabId === 'voluntarios') {
+                activeBtn.className = "admin-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-medium transition-colors bg-blue-600 text-white shadow-md";
+            } else {
+                activeBtn.className = "admin-tab-btn w-full flex items-center px-4 py-3 rounded-xl font-medium transition-colors bg-blue-600 text-white shadow-md";
+            }
+            
+            // Content toggle
+            document.querySelectorAll('.admin-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+        }
+
+        // Save counters
+        document.getElementById('edit-counters-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.counters.tapitas = parseInt(document.getElementById('edit-tapitas').value) || 0;
+            state.counters.estudiantes = parseInt(document.getElementById('edit-estudiantes').value) || 0;
+            state.counters.donaciones = parseInt(document.getElementById('edit-donaciones').value) || 0;
+            state.counters.impacto = parseInt(document.getElementById('edit-impacto').value) || 0;
+            
+            animateAllCounters();
+            showToast('Estadísticas actualizadas correctamente');
+        });
+
+        // Form submission
+        document.getElementById('volunteer-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            data.id = Date.now();
+            data.date = new Date().toISOString();
+            
+            state.submissions.push(data);
+            e.target.reset();
+            
+            updateSubmissionsUI();
+            showToast('¡Mensaje enviado con éxito! Gracias por tu apoyo.');
+        });
+
+        function updateSubmissionsUI() {
+            // Update badges
+            const count = state.submissions.length;
+            document.getElementById('val-registros').innerText = count;
+            document.getElementById('volunteers-total-badge').innerText = `${count} Total`;
+            
+            const badge = document.getElementById('volunteers-badge');
+            if (count > 0) {
+                badge.classList.remove('hidden');
+                badge.innerText = count;
+            }
+
+            // Update list
+            const list = document.getElementById('volunteers-list');
+            if (count > 0) {
+                list.innerHTML = state.submissions.slice().reverse().map(sub => `
+                    <div class="p-6 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-lg">${sub.nombre}</h4>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">
+                                ${new Date(sub.date).toLocaleDateString('es-MX', { hour: '2-digit', minute: '2-digit' })}
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap gap-4 text-sm text-slate-600 dark:text-slate-400 mb-3">
+                            <span class="flex items-center"><i class="ph-fill ph-envelope mr-1"></i> ${sub.email}</span>
+                            <span class="flex items-center"><i class="ph-fill ph-user mr-1"></i> ${sub.grupo}</span>
+                        </div>
+                        ${sub.mensaje ? `<div class="bg-slate-100 dark:bg-slate-900 p-4 rounded-xl mt-2 text-slate-700 dark:text-slate-300 text-sm border border-slate-200 dark:border-slate-700">"${sub.mensaje}"</div>` : ''}
+                    </div>
+                `).join('');
+            }
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFAQs();
+            renderGallery();
+            
+            // Observe impact section for counter animation
+            const counterSection = document.getElementById('counter-section');
+            if (counterSection) observer.observe(counterSection);
+        });
+
+    </script>
+</body>
+</html>
